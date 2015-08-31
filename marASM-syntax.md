@@ -48,7 +48,7 @@ $<funcname> ;; function <funcname> declaration
 
 
 ## Instructions:
-
+```
 nop ;; no operation (empty cmd)
 mov <res> <v> ;; <res> =  <v1>; ;;  <res> must be a variable, <v> may be a numeric constant
 add <res> <v1> <v2> ;;  <res> = <v1> + <v2>; ;;  <res> must be a variable, <v1> and <v2> may be numeric constants
@@ -84,7 +84,7 @@ halt <v>  ;; abort execution with code <v> ;; <v> may be a numeric constant
 trace     ;; print current state (debug only)
 log <message> ;; print message
 print <v> ;; print variable <v> value in format nameof(<v>)=valueof(<v>) (debug only)
-
+```
 ## example:
 ```
 #json
