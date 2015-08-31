@@ -1,6 +1,7 @@
 # **MarAsm syntax:** 
 ; is the begining of a comment, newline symbol is the end of it
- ## Header
+
+## Header
 
 Every marasm program should contain one and only one json header
 header begins with the line '#json' and ends with the line '#end'
