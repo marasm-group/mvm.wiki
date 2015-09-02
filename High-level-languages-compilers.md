@@ -1,1 +1,1 @@
-* **[Tiny BASIC](http://github.com/marasm-group/tiny-basic-compiler)**
+* **[Tiny BASIC](http://github.com/marasm-group/tiny-basic-compiler)** (special thanks to [grahamedgecombe](https://github.com/grahamedgecombe))
