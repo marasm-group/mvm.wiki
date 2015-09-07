@@ -52,6 +52,8 @@ $<funcname> ;; function <funcname> declaration
 ```
 nop ;; no operation (empty cmd)
 mov <res> <v> ;; <res> =  <v1>; ;;  <res> must be a variable, <v> may be a numeric constant
+mov <res> $<fun> ;; <res> =  address of <fun>; ;;  <res> must be a variable, <v> may be a numeric constant <fun> must be a function name
+mov <res> @<tag> ;; <res> =  address of <tag>; ;;  <res> must be a variable, <v> may be a numeric constant <tag> must be a tag name
 add <res> <v1> <v2> ;;  <res> = <v1> + <v2>; ;;  <res> must be a variable, <v1> and <v2> may be numeric constants
 sub <res> <v1> <v2> ;;  <res> = <v1> - <v2>; ;;  <res> must be a variable, <v1> and <v2> may be numeric constants
 mul <res> <v1> <v2> ;;  <res> = <v1> * <v2>; ;;  <res> must be a variable, <v1> and <v2> may be numeric constants
@@ -64,13 +66,19 @@ push <v> ;; push <v> to stack ;; <v> may be a numeric constant
 pop <v>  ;; push <v> to stack ;; <v> must be a variable
 
 call $<func>   ;; call <func> function
+call <var>     ;; call function at address stored in var <var>
 ret            ;; return from function
 
 jmp @<tag>      ;; unconditional jump to <tag> tag
+jmp <var>       ;; unconditional jump to adress stored in <var>
 jz <v> @<tag>   ;; jump to <tag> tag if v==0 ;; <v> may be a numeric constant
+jz <v> <var>    ;; jump to address stored in variable <var> if v==0 ;; <v> may be a numeric constant, <var> must be a variable
 jnz <v> @<tag>  ;; jump to <tag> tag if v!=0 ;; <v> may be a numeric constant
+jnz <v> <var>   ;; jump to address stored in variable <var> if v!=0 ;; <v> may be a numeric constant, <var> must be a variable
 jmz <v> @<tag>  ;; jump to <tag> tag if v>0  ;; <v> may be a numeric constant
+jmz <v> <var>   ;; jump to address stored in variable <var> if v>0  ;; <v> may be a numeric constant, <var> must be a variable
 jlz <v> @<tag>  ;; jump to <tag> tag if v<0  ;; <v> may be a numeric constant
+jlz <v> <var>   ;; jump to address stored in variable <var> if v<0 ;; <v> may be a numeric constant, <var> must be a variable
 
 in <res> <port> ;; input data from <port> port to <res> ;; <res> must be a variable, <port> may be a numeric constant
 out <port> <data>  ;; output <data> to port <port> ;; <port> and <data> may be numeric constants
