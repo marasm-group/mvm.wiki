@@ -64,11 +64,15 @@ ceil <res> <v>  ;;  <res> = ceiling(<v>); ;;  <res> must be a variable, <v> may 
 
 push <v> ;; push <v> to stack ;; <v> may be a numeric constant
 pop <v>  ;; push <v> to stack ;; <v> must be a variable
-
+```
+Procedure/functions instructions
+```
 call $<func>   ;; call <func> function
 call <var>     ;; call function at address stored in var <var>
 ret            ;; return from function
-
+```
+Jump instructions
+```
 jmp @<tag>      ;; unconditional jump to <tag> tag
 jmp <var>       ;; unconditional jump to adress stored in <var>
 jz <v> @<tag>   ;; jump to <tag> tag if v==0 ;; <v> may be a numeric constant
@@ -79,20 +83,29 @@ jmz <v> @<tag>  ;; jump to <tag> tag if v>0  ;; <v> may be a numeric constant
 jmz <v> <var>   ;; jump to address stored in variable <var> if v>0  ;; <v> may be a numeric constant, <var> must be a variable
 jlz <v> @<tag>  ;; jump to <tag> tag if v<0  ;; <v> may be a numeric constant
 jlz <v> <var>   ;; jump to address stored in variable <var> if v<0 ;; <v> may be a numeric constant, <var> must be a variable
-
+```
+[PPC](https://github.com/marasm-group/mvm/wiki/PPC) input/output instructions
+```
 in <res> <port> ;; input data from <port> port to <res> ;; <res> must be a variable, <port> may be a numeric constant
 out <port> <data>  ;; output <data> to port <port> ;; <port> and <data> may be numeric constants
-
+```
+Interrupt instructions
+```
 setint <v> $<func> ;; set interrupt <v> handler to a function <func> ;; <v> may be a numeric constant
 int <v> ;; force generate interrupt <v>  ;; <v> may be a numeric constant
 rmint <v> ;; remove interrupt <v> ;; <v> may be a numeric constant
-
+```
+```
 sleep <v> ;; sleep <v> milliseconds ;; <v> may be a numeric constant
 halt <v>  ;; abort execution with code <v> ;; <v> may be a numeric constant
-
+```
+RAM input/output instructions
+```
 load  <v> <addr>  ;; load value from address <addr> to variable <v> ;; <v> must be variable, <addr> may be numeric constant
 store <addr> <v>  ;; load value <v> at address <addr> ;; <v> and <addr> may be numeric constants
-
+```
+Debug instructions
+```
 trace     ;; print current state (debug only)
 log <message> ;; print message
 print <v> ;; print variable <v> value in format nameof(<v>)=valueof(<v>) (debug only)
