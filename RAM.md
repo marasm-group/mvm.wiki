@@ -4,7 +4,7 @@
 | port 	| read       	| write   	|
 |------	|------------	|---------	|
 | 1    	| DevCTRL    	| DevCTRL 	|
-| 1.1  	| AllocInfo 	| AllocInfo     |
-| 1.2   | Last allocation address            	|  allocate <data> cells       	|
+| 1.1  	| AllocInfo (is cell allocated or not) 	| AllocInfo for cell at <data>   |
+| 1.2   | Last allocation address or error code           	|  allocate <data> cells       	|
 | 1.3   |            	|    free allocated memory starting at <data> address    	|
 |      	|            	|         	|
