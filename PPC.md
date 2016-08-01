@@ -8,7 +8,7 @@ Every device is attached to several ports that can be read or written. Ports are
 | ports            | device                                                     |
 |------------------|------------------------------------------------------------|
 | 0.0-0.99999....  | [mvm](https://github.com/marasm-group/mvm/wiki/MVM-Device) |
-| 1.0-2.99999....  | [RAM]() |
+| 1.0-1.99999....  | RAM] |
 | 63.0-63.999..... | [Console](https://github.com/marasm-group/mvm-console)     |
 | 64.0-64.9999...  | [Tape](https://github.com/marasm-group/tape)               |
 | 127.0-127.999... | [VEGA](https://github.com/marasm-group/VEGA)               |
